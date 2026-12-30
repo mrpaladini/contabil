@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Imagem unica: interface web + API + banco SQLite + geracao de PDF (Chromium) + OCR.
-# Crie a partir desta pasta:  docker build --platform linux/amd64 -t SEU_USUARIO/analise-balanco:1.2.0 .
+# Crie a partir desta pasta:  docker build --platform linux/amd64 -t SEU_USUARIO/analise-balanco:1.3.0 .
 FROM node:22-trixie-slim AS deps
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
     && rm -rf /var/lib/apt/lists/*

@@ -4,12 +4,14 @@ import { excluirEmpresa } from "@/lib/excluir"
 import { idiomaAtual } from "@/lib/idioma"
 import { mensagemErro, texto } from "@/lib/textos"
 
-export async function excluirAnalise(companyId: number): Promise<{ error?: string }> {
+export async function excluirAnalises(ids: number[]): Promise<{ error?: string }> {
   const idioma = await idiomaAtual()
-  // O valor vem do navegador e compõe o caminho da pasta: só aceita um id de verdade.
-  if (!Number.isSafeInteger(companyId) || companyId <= 0) return { error: texto(idioma, "erroId") }
+  // Os valores vêm do navegador e compõem o caminho da pasta: só aceita ids de verdade.
+  if (!Array.isArray(ids) || ids.length === 0 || !ids.every((id) => Number.isSafeInteger(id) && id > 0)) {
+    return { error: texto(idioma, "erroId") }
+  }
   try {
-    await excluirEmpresa(companyId)
+    for (const id of ids) await excluirEmpresa(id)
     return {}
   } catch (err) {
     return { error: mensagemErro(err, idioma) }

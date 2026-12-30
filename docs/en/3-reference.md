@@ -60,7 +60,7 @@ They are in `chart/analise-balanco/values.yaml` and can be changed in PCAI, unde
 | `tls.caConfigMap` | empty | ConfigMap with the PCAI root certificate |
 | `tls.caKey` | `ezaf-root-ca.crt` | Name of the file inside that ConfigMap |
 | `image.repository` | `docker.io/marciopaladini/analise-balanco` | Image, without the tag |
-| `image.tag` | `"1.2.0"` | Image version |
+| `image.tag` | `"1.3.0"` | Image version |
 | `imagePullSecrets` | `[]` | Credential for a private repository |
 | `persistence.enabled` | `true` | `false` loses the analyses every time the pod restarts |
 | `persistence.size` | `5Gi` | Disk size |

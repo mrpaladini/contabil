@@ -1,6 +1,7 @@
 import { Idiomas } from "@/components/Idiomas"
 import { idiomaAtual } from "@/lib/idioma"
 import { texto } from "@/lib/textos"
+import { VERSAO } from "@/lib/versao"
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const idioma = await idiomaAtual()
@@ -23,6 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         </div>
       </header>
       <main className="max-w-6xl mx-auto px-6 py-8">{children}</main>
+      <footer className="max-w-6xl mx-auto px-6 pb-6 text-right text-xs text-neutral-500">v{VERSAO}</footer>
     </>
   )
 }

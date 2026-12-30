@@ -11,7 +11,7 @@ Usted empieza con un Ubuntu Server 24.04 recién instalado y termina con la apli
 | [3. Descargar el proyecto](#etapa-3-descargar-el-proyecto) | Servidor Ubuntu | Carpeta `contabil` |
 | [4. Crear y probar la imagen](#etapa-4-crear-y-probar-la-imagen) | Servidor Ubuntu | Aplicación abierta en el navegador |
 | [5. Publicar la imagen](#etapa-5-publicar-la-imagen-en-docker-hub) | Docker Hub | Imagen que PCAI puede descargar |
-| [6. Generar el paquete Helm](#etapa-6-generar-el-paquete-helm) | Servidor Ubuntu | Archivo `analise-balanco-0.4.0.tgz` |
+| [6. Generar el paquete Helm](#etapa-6-generar-el-paquete-helm) | Servidor Ubuntu | Archivo `analise-balanco-0.5.0.tgz` |
 | [7. Importar en PCAI](#etapa-7-importar-en-pcai) | PCAI | Aplicación instalada |
 | [8. Configurar el modelo](#etapa-8-configurar-el-modelo) | PCAI | LLM respondiendo |
 | [9. Generar el primer análisis](#etapa-9-generar-el-primer-análisis) | PCAI | Informe listo |
@@ -199,7 +199,7 @@ No hace falta instalar Node.js ni Helm: ambos corren dentro de contenedores.
 **4.1. Cree la imagen.** El punto al final forma parte del comando.
 
 ```bash
-docker build --platform linux/amd64 -t SU_USUARIO/analise-balanco:1.2.0 .
+docker build --platform linux/amd64 -t SU_USUARIO/analise-balanco:1.3.0 .
 ```
 
 - `-t` da nombre y versión a la imagen: `usuario/nombre:versión`. La versión se llama **tag**.
@@ -214,7 +214,7 @@ docker images SU_USUARIO/analise-balanco
 **4.2. Ejecute la aplicación en el servidor.**
 
 ```bash
-docker run -d --name analise -p 3100:3100 -v analise-dados:/data SU_USUARIO/analise-balanco:1.2.0
+docker run -d --name analise -p 3100:3100 -v analise-dados:/data SU_USUARIO/analise-balanco:1.3.0
 ```
 
 - `-d` deja el contenedor corriendo en segundo plano.
@@ -243,7 +243,7 @@ read -rsp "Token: " LLM_API_KEY && export LLM_API_KEY
 
 ```bash
 docker rm -f analise
-docker run -d --name analise -p 3100:3100 -v analise-dados:/data -e LLM_BASE_URL=https://URL-DEL-LLM/v1 -e LLM_API_KEY SU_USUARIO/analise-balanco:1.2.0
+docker run -d --name analise -p 3100:3100 -v analise-dados:/data -e LLM_BASE_URL=https://URL-DEL-LLM/v1 -e LLM_API_KEY SU_USUARIO/analise-balanco:1.3.0
 ```
 
 Abra `http://IP_DEL_SERVIDOR:3100/api/llm/status?testar=true`. La respuesta debe tener `"ok":true`.
@@ -269,13 +269,13 @@ La terminal muestra un código y una dirección. Abra esa dirección en el naveg
 **5.2. Envíe la imagen.**
 
 ```bash
-docker push SU_USUARIO/analise-balanco:1.2.0
+docker push SU_USUARIO/analise-balanco:1.3.0
 ```
 
 Son cerca de 600 MB. El repositorio `analise-balanco` se crea en su cuenta con el primer envío.
 
 **5.3. Verifique.** Abra `https://hub.docker.com/r/SU_USUARIO/analise-balanco/tags` en una ventana de incógnito.
-Si aparece la tag `1.2.0`, la imagen es pública y PCAI puede descargarla sin contraseña.
+Si aparece la tag `1.3.0`, la imagen es pública y PCAI puede descargarla sin contraseña.
 
 **5.4. Cierre la sesión.** Docker guarda la credencial en el servidor. Si otras personas usan la máquina, elimínela:
 
@@ -299,7 +299,7 @@ El resultado debe traer su usuario:
 ```yaml
 image:
   repository: docker.io/SU_USUARIO/analise-balanco
-  tag: "1.2.0"
+  tag: "1.3.0"
 ```
 
 Si prefiere editar a mano, use `nano chart/analise-balanco/values.yaml`. Mantenga los espacios al inicio de las líneas: en YAML, forman parte de la estructura.
@@ -328,12 +328,12 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/chart:/chart" -w /chart alpi
 ls -l chart/*.tgz
 ```
 
-El archivo `analise-balanco-0.4.0.tgz` aparece dentro de la carpeta `chart`.
+El archivo `analise-balanco-0.5.0.tgz` aparece dentro de la carpeta `chart`.
 
 **6.5. Copie el paquete a su computadora.** El envío a PCAI se hace por el navegador. Ejecute este comando **en su computadora**, no en el servidor:
 
 ```
-scp USUARIO@IP_DEL_SERVIDOR:contabil/chart/analise-balanco-0.4.0.tgz .
+scp USUARIO@IP_DEL_SERVIDOR:contabil/chart/analise-balanco-0.5.0.tgz .
 ```
 
 El archivo queda en la carpeta en la que está abierta su terminal.
@@ -349,12 +349,12 @@ Entre en PCAI (HPE AI Essentials) como **administrador**.
 | Pantalla | Campo | Qué completar |
 |---|---|---|
 | **Framework Details** | Framework Name | `analise-balanco` |
-| | Version | `0.4.0` |
+| | Version | `0.5.0` |
 | | Description | `Análisis de balances con IA` |
 | | Category | La que prefiera, como **Data Science**. Es la sección donde aparecerá la aplicación |
 | | Framework Icon | Cualquier imagen pequeña, como un PNG |
 | **Framework Chart** | Helm Chart | **Upload New Chart** |
-| | Archivo | `analise-balanco-0.4.0.tgz`, copiado en la etapa 6 |
+| | Archivo | `analise-balanco-0.5.0.tgz`, copiado en la etapa 6 |
 | | Namespace | `analise-balanco` |
 | | Release Name | `analise-balanco` |
 | | Wait y Debug | Marque los dos: PCAI espera a que la aplicación esté lista y detalla los errores |
@@ -413,7 +413,7 @@ El repositorio trae el balance de una empresa **ficticia**, en portugués, para 
 4. Al final de la página, pregunte al asistente: `¿Por qué bajó la caja en 2025?`
 5. Cambie la bandera. El informe se traduce la primera vez y queda guardado.
 6. Haga clic en **Descargar PDF**.
-7. Para borrar un análisis, haga clic en **Eliminar**, en la lista o en el propio análisis, y confirme. El informe y los PDF enviados se borran para todos, sin vuelta atrás.
+7. Para borrar análisis, márquelos en la pantalla principal, haga clic en **Eliminar seleccionados** y confirme. Los informes y los PDF enviados se borran para todos, sin vuelta atrás.
 
 El [guion de la demo](3-referencia.md#guion-sugerido-para-la-presentación) trae más preguntas.
 
@@ -425,18 +425,18 @@ Repita la [etapa 8](#etapa-8-configurar-el-modelo). No hace falta generar imagen
 
 ### Publicar un cambio en el código
 
-1. Modifique los archivos en `src/`.
-2. Repita las etapas 4 y 5 con una **tag nueva**, como `1.2.1`. Si la tag se repite, PCAI puede seguir usando la imagen anterior.
-3. En PCAI, abra **Configure**, cambie `image.tag` a `1.2.1` y confirme.
+1. Modifique los archivos en `src/`. Actualice también el número en `src/lib/versao.ts`.
+2. Repita las etapas 4 y 5 con una **tag nueva**, como `1.3.1`. Si la tag se repite, PCAI puede seguir usando la imagen anterior.
+3. En PCAI, abra **Configure**, cambie `image.tag` a `1.3.1` y confirme.
 
 ### Publicar un cambio en el chart
 
 1. Modifique los archivos en `chart/analise-balanco/`.
-2. En `chart/analise-balanco/Chart.yaml`, aumente `version`, por ejemplo a `0.4.1`. PCAI no acepta la misma versión dos veces.
+2. En `chart/analise-balanco/Chart.yaml`, aumente `version`, por ejemplo a `0.5.1`. PCAI no acepta la misma versión dos veces.
 3. Repita la etapa 6 para generar el nuevo paquete.
 4. En PCAI, abra los tres puntos del bloque, elija **Update**, envíe el nuevo `.tgz` con **Upload** y haga clic en **Upgrade**.
 
-La actualización no se puede deshacer. Antes de hacerla, copie los valores que aparecen en **Configure**, para verificar después si se mantuvieron. Verifique también `image.tag`: si conserva la tag antigua, la aplicación sigue en la versión antigua.
+La actualización no se puede deshacer. Antes de hacerla, copie los valores que aparecen en **Configure**, para verificar después si se mantuvieron. Verifique también `image.tag`: si conserva la tag antigua, la aplicación sigue en la versión antigua. La versión en uso aparece al pie de la aplicación.
 
 ### Eliminar la aplicación
 
@@ -449,7 +449,7 @@ Después del workshop, estos comandos borran el contenedor de prueba, sus datos 
 ```bash
 docker rm -f analise
 docker volume rm analise-dados
-docker rmi SU_USUARIO/analise-balanco:1.2.0
+docker rmi SU_USUARIO/analise-balanco:1.3.0
 docker builder prune -f
 ```
 

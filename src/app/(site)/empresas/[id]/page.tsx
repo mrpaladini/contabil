@@ -25,8 +25,7 @@ export default async function EmpresaPage({ params }: { params: Promise<{ id: st
         </Link>
         <div className="flex items-center gap-3">
           <ExcluirAnalise
-            companyId={companyId}
-            nome={data.company.name}
+            itens={[{ id: companyId, nome: data.company.name }]}
             idioma={idioma}
             voltarParaLista
             className="border border-danger-100 bg-white text-danger-700 text-sm font-semibold px-4 py-2 rounded-xl hover:bg-danger-50 transition-colors"
