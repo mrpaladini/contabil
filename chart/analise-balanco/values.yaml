@@ -29,7 +29,7 @@ tls:
 
 image:
   repository: docker.io/marciopaladini/analise-balanco
-  tag: "1.1.0"
+  tag: "1.2.0"
   pullPolicy: IfNotPresent
 imagePullSecrets: []     # so para repositorio privado, ex.: [{name: dockerhub}]
 

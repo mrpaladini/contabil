@@ -23,7 +23,7 @@ Ubuntu 24.04  →  Docker  →  image  →  Docker Hub  →  Helm package (.tgz)
 | [3. Reference and demo script](docs/en/3-reference.md) | Chart values, screens and questions for presenting |
 | [4. Troubleshooting](docs/en/4-troubleshooting.md) | Symptoms, likely causes and fixes |
 
-Just want to see the application working? Import [`pacote-pronto/analise-balanco-0.3.0.tgz`](pacote-pronto/) starting from
+Just want to see the application working? Import [`pacote-pronto/analise-balanco-0.4.0.tgz`](pacote-pronto/) starting from
 [step 7 of the procedure](docs/en/1-procedure.md#step-7-import-into-pcai). It uses the public image that is already published.
 
 ## What is in the repository

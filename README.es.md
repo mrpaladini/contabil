@@ -23,7 +23,7 @@ Ubuntu 24.04  →  Docker  →  imagen  →  Docker Hub  →  paquete Helm (.tgz
 | [3. Referencia y guion de la demo](docs/es/3-referencia.md) | Valores del chart, pantallas y preguntas para presentar |
 | [4. Solución de problemas](docs/es/4-solucion-de-problemas.md) | Síntomas, causas probables y correcciones |
 
-¿Solo quiere ver la aplicación funcionando? Importe [`pacote-pronto/analise-balanco-0.3.0.tgz`](pacote-pronto/) a partir de la
+¿Solo quiere ver la aplicación funcionando? Importe [`pacote-pronto/analise-balanco-0.4.0.tgz`](pacote-pronto/) a partir de la
 [etapa 7 del procedimiento](docs/es/1-procedimiento.md#etapa-7-importar-en-pcai). Usa la imagen pública ya publicada.
 
 ## Qué hay en el repositorio

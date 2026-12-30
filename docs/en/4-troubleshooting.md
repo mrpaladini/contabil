@@ -111,7 +111,7 @@ Open `https://analise-balanco.<domain>/api/llm/status?testar=true` and read the 
 | `url` is `null` | `llm.baseUrl` is empty | Fill it in under **Configure** |
 | HTTP 401 or 403 | Wrong or expired token, or no permission | Ask for another token and change `llm.apiKey` |
 | HTTP 404 | Wrong URL or model name | Check `llm.baseUrl` and `llm.model` |
-| Certificate error | The pod does not trust the endpoint's certificate | Set `tls.caConfigMap`. For a quick test, `tls.verify: false` |
+| Certificate error (`unable to verify the first certificate`) | The pod does not trust the endpoint's certificate | Set `tls.caConfigMap`. For a quick test, `tls.verify: false` |
 | Could not reach the LLM | Wrong URL, or PCAI cannot reach the address | Check the URL and ask the administrator to check the network |
 | Timeout | Model off, starting or slow | Try again. If it continues, increase `llm.timeoutSeconds` |
 

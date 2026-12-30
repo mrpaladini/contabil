@@ -35,7 +35,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     "inventar. Responda " +
     `${INSTRUCAO_IDIOMA[idioma]}, ` +
     "de forma direta e objetiva, citando números quando " +
-    "relevante. Os valores já vêm com a unidade (milhares ou milhões de reais): copie-os como " +
+    "relevante. Use listas em vez de tabelas. Os valores já vêm com a unidade (milhares ou milhões de reais): copie-os como " +
     "estão, sem converter.\n\n" +
     context
 

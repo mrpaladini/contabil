@@ -111,7 +111,7 @@ Abra `https://analise-balanco.<dominio>/api/llm/status?testar=true` y lea el cam
 | `url` viene `null` | `llm.baseUrl` vacío | Complételo en **Configure** |
 | HTTP 401 o 403 | Token equivocado, vencido o sin permiso | Pida otro token y cambie `llm.apiKey` |
 | HTTP 404 | URL o nombre del modelo equivocado | Verifique `llm.baseUrl` y `llm.model` |
-| Error de certificado | El pod no confía en el certificado del endpoint | Indique `tls.caConfigMap`. Para una prueba rápida, `tls.verify: false` |
+| Error de certificado (`unable to verify the first certificate`) | El pod no confía en el certificado del endpoint | Indique `tls.caConfigMap`. Para una prueba rápida, `tls.verify: false` |
 | No fue posible conectar con el LLM | URL equivocada, o PCAI no alcanza la dirección | Verifique la URL y pida al administrador que revise la red |
 | Tiempo agotado | Modelo apagado, iniciando o lento | Intente de nuevo. Si continúa, aumente `llm.timeoutSeconds` |
 

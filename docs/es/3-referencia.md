@@ -60,7 +60,7 @@ Están en `chart/analise-balanco/values.yaml` y pueden cambiarse en PCAI, en **C
 | `tls.caConfigMap` | vacío | ConfigMap con el certificado raíz de PCAI |
 | `tls.caKey` | `ezaf-root-ca.crt` | Nombre del archivo dentro de ese ConfigMap |
 | `image.repository` | `docker.io/marciopaladini/analise-balanco` | Imagen, sin la tag |
-| `image.tag` | `"1.1.0"` | Versión de la imagen |
+| `image.tag` | `"1.2.0"` | Versión de la imagen |
 | `imagePullSecrets` | `[]` | Credencial para un repositorio privado |
 | `persistence.enabled` | `true` | `false` pierde los análisis cada vez que el pod reinicia |
 | `persistence.size` | `5Gi` | Tamaño del disco |

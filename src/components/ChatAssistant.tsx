@@ -1,7 +1,13 @@
 "use client"
 
 import { useRef, useState } from "react"
+import ReactMarkdown from "react-markdown"
 import { texto, type Idioma } from "@/lib/textos"
+
+// O Tailwind zera os estilos de listas e títulos: aqui eles voltam, em tamanho de conversa.
+const MARKDOWN =
+  "space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_:is(h1,h2,h3,h4)]:font-semibold " +
+  "[&_pre]:overflow-x-auto"
 
 interface Message {
   role: "user" | "assistant"
@@ -55,7 +61,7 @@ export function ChatAssistant({ companyId, idioma }: { companyId: number; idioma
           {messages.map((m, i) => (
             <div
               key={i}
-              className={`rounded-xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
+              className={`rounded-xl px-4 py-2.5 text-sm ${
                 m.role === "user"
                   ? "bg-primary-50 text-neutral-900 ml-8"
                   : "bg-neutral-50 text-neutral-800 mr-8"
@@ -64,7 +70,13 @@ export function ChatAssistant({ companyId, idioma }: { companyId: number; idioma
               <span className="block text-xs font-semibold text-neutral-400 mb-0.5">
                 {m.role === "user" ? texto(idioma, "voce") : texto(idioma, "assistenteNome")}
               </span>
-              {m.content}
+              {m.role === "user" ? (
+                <p className="whitespace-pre-wrap">{m.content}</p>
+              ) : (
+                <div className={MARKDOWN}>
+                  <ReactMarkdown>{m.content}</ReactMarkdown>
+                </div>
+              )}
             </div>
           ))}
           {loading && (

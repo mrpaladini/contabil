@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ExcluirAnalise } from "@/components/ExcluirAnalise"
 import { prisma } from "@/lib/db"
 import { idiomaAtual } from "@/lib/idioma"
 import { texto } from "@/lib/textos"
@@ -48,14 +49,20 @@ export default async function HomePage() {
             const veredito = analysis ? (JSON.parse(analysis.sections) as NarrativeSections).veredito : null
             const anos = analysis ? (JSON.parse(analysis.fiscalYears) as number[]) : []
 
+            const nome = analysis ? company.name : texto(idioma, "empresaProcessando")
+
             return (
-              <Link
+              <div
                 key={company.id}
-                href={`/empresas/${company.id}`}
-                className="bg-white border border-neutral-200 rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-shadow"
+                className="relative bg-white border border-neutral-200 rounded-2xl p-5 shadow-card hover:shadow-card-hover transition-shadow"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-semibold text-neutral-900">{analysis ? company.name : texto(idioma, "empresaProcessando")}</h2>
+                  <h2 className="font-semibold text-neutral-900">
+                    {/* O link cobre o cartão inteiro; o botão Excluir fica por cima dele. */}
+                    <Link href={`/empresas/${company.id}`} className="after:absolute after:inset-0 after:rounded-2xl">
+                      {nome}
+                    </Link>
+                  </h2>
                   {veredito && (
                     <span className={`text-xs font-medium px-2 py-1 rounded-full border shrink-0 ${VEREDITO_STYLE[veredito]}`}>
                       {texto(idioma, veredito)}
@@ -63,10 +70,19 @@ export default async function HomePage() {
                   )}
                 </div>
                 {company.cnpj && <p className="text-xs text-neutral-400 mt-1">{company.cnpj}</p>}
-                <p className="text-sm text-neutral-500 mt-2">
-                  {anos.length > 0 ? texto(idioma, "exercicios", { anos: anos.join(", ") }) : texto(idioma, "processando")}
-                </p>
-              </Link>
+                <div className="flex items-end justify-between gap-2 mt-2">
+                  <p className="text-sm text-neutral-500">
+                    {anos.length > 0 ? texto(idioma, "exercicios", { anos: anos.join(", ") }) : texto(idioma, "processando")}
+                  </p>
+                  <ExcluirAnalise
+                    companyId={company.id}
+                    nome={nome}
+                    idioma={idioma}
+                    processando={!analysis}
+                    className="relative z-10 -my-1 -mr-2 rounded-lg px-2 py-1 text-sm font-medium text-neutral-500 hover:bg-danger-50 hover:text-danger-700 transition-colors"
+                  />
+                </div>
+              </div>
             )
           })}
         </div>

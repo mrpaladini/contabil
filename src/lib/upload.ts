@@ -6,13 +6,15 @@ import { ErroApp } from "./textos"
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || "./uploads"
 
+export const pastaDaEmpresa = (companyId: number) => path.join(UPLOAD_DIR, String(companyId))
+
 export async function saveUploadedPdf(companyId: number, buffer: Buffer, originalName: string) {
   const type = await fileTypeFromBuffer(buffer)
   if (!type || type.mime !== "application/pdf") {
     throw new ErroApp("erroNaoPdf", { arquivo: originalName })
   }
 
-  const dir = path.join(UPLOAD_DIR, String(companyId))
+  const dir = pastaDaEmpresa(companyId)
   await mkdir(dir, { recursive: true })
 
   const storedName = `${randomUUID()}.pdf`

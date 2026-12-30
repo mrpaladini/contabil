@@ -71,6 +71,23 @@ const TEXTOS = {
   ],
   tentarNovamente: ["Tentar novamente", "Intentar de nuevo", "Try again"],
 
+  excluir: ["Excluir", "Eliminar", "Delete"],
+  excluirNome: ["Excluir a análise de {nome}", "Eliminar el análisis de {nome}", "Delete the analysis of {nome}"],
+  excluirTitulo: ["Excluir esta análise?", "¿Eliminar este análisis?", "Delete this analysis?"],
+  excluirTexto: [
+    "O relatório, os indicadores e os PDFs enviados serão apagados para todos. Não é possível desfazer.",
+    "El informe, los indicadores y los PDF enviados se borrarán para todos. No se puede deshacer.",
+    "The report, the indicators and the uploaded PDFs will be deleted for everyone. This cannot be undone.",
+  ],
+  excluirProcessando: [
+    "Se ainda estiver em processamento, ela será interrompida.",
+    "Si todavía se está procesando, se interrumpirá.",
+    "If it is still being processed, it will be stopped.",
+  ],
+  excluirConfirmar: ["Excluir análise", "Eliminar análisis", "Delete analysis"],
+  excluindo: ["Excluindo...", "Eliminando...", "Deleting..."],
+  cancelar: ["Cancelar", "Cancelar", "Cancel"],
+
   receitaLiquida: ["Receita Líquida", "Ingresos Netos", "Net Revenue"],
   lucroBruto: ["Lucro Bruto", "Utilidad Bruta", "Gross Profit"],
   margemBruta: ["Margem Bruta", "Margen Bruto", "Gross Margin"],

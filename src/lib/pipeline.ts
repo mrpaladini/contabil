@@ -2,6 +2,7 @@ import { prisma } from "./db"
 import { extractPdfText } from "./pdfExtract"
 import { extractStructuredData } from "./extraction"
 import { saveUploadedPdf } from "./upload"
+import { excluirEmpresa } from "./excluir"
 import { mergeExtractedYears } from "./merge"
 import { computeIndicators } from "./indicators"
 import { generateNarrative } from "./narrative"
@@ -111,7 +112,7 @@ export async function processCompanyUpload(files: UploadedFile[], nomeInformado?
 
     return company.id
   } catch (err) {
-    await prisma.company.delete({ where: { id: company.id } }).catch(() => {})
+    await excluirEmpresa(company.id).catch((e) => console.error("Limpeza da análise que falhou:", e))
     throw err
   }
 }

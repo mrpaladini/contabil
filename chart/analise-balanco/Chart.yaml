@@ -3,6 +3,6 @@ name: analise-balanco
 description: Analise de balancos em PDF com assistente de IA para HPE Private Cloud AI
 type: application
 # Suba a versao a cada mudanca no chart: o PCAI nao aceita registrar a mesma duas vezes.
-version: 0.3.0
+version: 0.4.0
 # Versao da imagem usada quando image.tag esta vazio.
-appVersion: "1.1.0"
+appVersion: "1.2.0"
