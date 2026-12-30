@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id        Int      @id @default(autoincrement())
+  cnpj      String?
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  documents      StatementDoc[]
+  financialYears FinancialYear[]
+  analyses       Analysis[]
+
+  @@map("companies")
+}
+
+model StatementDoc {
+  id            Int      @id @default(autoincrement())
+  companyId     Int      @map("company_id")
+  fiscalYear    Int      @map("fiscal_year")
+  originalName  String   @map("original_name")
+  storedPath    String   @map("stored_path")
+  extractedText String   @map("extracted_text")
+  uploadedAt    DateTime @default(now()) @map("uploaded_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@map("statement_docs")
+}
+
+model FinancialYear {
+  id          Int      @id @default(autoincrement())
+  companyId   Int      @map("company_id")
+  fiscalYear  Int      @map("fiscal_year")
+  auditado    Boolean  @default(true)
+  balanco     String
+  dre         String
+  dfc         String
+  qualitativo String
+  sourceDocId Int?     @map("source_doc_id")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, fiscalYear])
+  @@map("financial_years")
+}
+
+model Analysis {
+  id           Int      @id @default(autoincrement())
+  companyId    Int      @map("company_id")
+  generatedAt  DateTime @default(now()) @map("generated_at")
+  indicators   String
+  sections     String
+  modelUsed    String   @map("model_used")
+  fiscalYears  String   @map("fiscal_years")
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@map("analyses")
+}

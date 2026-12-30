@@ -1,0 +1,15 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+*.log
+*.db
+*.db-journal
+uploads/
+.env
+.env.*
+!.env.example
+meus-valores.yaml
+# pacotes gerados com "helm package" (o de exemplo fica em pacote-pronto/)
+/*.tgz
+chart/*.tgz

@@ -1,0 +1,13 @@
+# So entra na imagem o que esta listado aqui: .env, banco e PDFs enviados ficam de fora.
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!postcss.config.mjs
+!src
+!prisma/schema.prisma
+!prisma/migrations
+**/*.disabled
+**/.env*
+**/*.db
